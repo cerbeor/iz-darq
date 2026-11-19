@@ -137,6 +137,8 @@ public class CLIApp {
 
 				boolean lonestarLegacyValidation = cmd.hasOption(LONESTAR_OPT);
 
+				System.out.println("Using lsvf " + cmd.hasOption(LONESTAR_OPT));
+
 
 				// --- Check Source files
 				File patients = new File(pFilePath);
@@ -146,6 +148,17 @@ public class CLIApp {
 
 				// --- Read Configuration file
 				ConfigurationPayload configurationPayload = readConfigurationFile(config);
+
+				if(activePatientMatching) {
+					configurationPayload.setActivatePatientMatching(true);
+				}
+				if(deActivatePatientMatching) {
+					configurationPayload.setActivatePatientMatching(false);
+				}
+				if (lonestarLegacyValidation) {
+					configurationPayload.setUseLonestarForecaster(true);
+				}
+
 
 				// --- Read Date Format
 				DqDateFormat simpleDateFormat = readDateFormat(dateFormat);
@@ -157,10 +170,7 @@ public class CLIApp {
 							pFilePath,
 							vFilePath,
 							tmpDirLocation,
-							simpleDateFormat,
-							activePatientMatching,
-							deActivatePatientMatching,
-							lonestarLegacyValidation
+							simpleDateFormat
 					);
 				} else {
 					// --- Read Public Key
@@ -186,9 +196,6 @@ public class CLIApp {
 							vFilePath,
 							tmpDirLocation,
 							simpleDateFormat,
-							activePatientMatching,
-							deActivatePatientMatching,
-							lonestarLegacyValidation,
 							version,
 							build,
 							mqeVersion,
@@ -248,7 +255,7 @@ public class CLIApp {
 		}
 	}
 
-	private static void runCliApp(ApplicationContext context, File output, ConfigurationPayload configurationPayload, String pFilePath, String vFilePath, String tmpDirLocation, DqDateFormat simpleDateFormat, boolean activePatientMatching, boolean deActivatePatientMatching, boolean lonestarLegacyValidation, String version, String build, String mqeVersion, CryptoKey cryptoKey, boolean printAdf) throws Exception {
+	private static void runCliApp(ApplicationContext context, File output, ConfigurationPayload configurationPayload, String pFilePath, String vFilePath, String tmpDirLocation, DqDateFormat simpleDateFormat, String version, String build, String mqeVersion, CryptoKey cryptoKey, boolean printAdf) throws Exception {
 		if(cryptoKey.getPublicKey() == null) {
 			throw new PublicKeyException("No public key provided or bundled");
 		}
@@ -260,7 +267,7 @@ public class CLIApp {
 
 		// --- Configure Detection Engine
 		logger.info("Configuring the detection engine");
-		DetectionEngine detectionEngine = configureDetectionEngine(context, configurationPayload, deActivatePatientMatching, activePatientMatching, lonestarLegacyValidation, output);
+		DetectionEngine detectionEngine = configureDetectionEngine(context, configurationPayload, output);
 
 		// --- Configure Local Report Engine
 		LocalReportEngine localReportEngine = configureLocalReportEngine(context, configurationPayload, output, detectionEngine);
@@ -296,7 +303,7 @@ public class CLIApp {
 		}
 	}
 
-	private static @NonNull DetectionEngine configureDetectionEngine(ApplicationContext context, ConfigurationPayload configurationPayload, boolean deActivatePatientMatching, boolean activePatientMatching, boolean uselonestarLegacyValidation, File output) throws Exception {
+	private static @NonNull DetectionEngine configureDetectionEngine(ApplicationContext context, ConfigurationPayload configurationPayload, File output) throws Exception {
 		DetectionEngine detectionEngine = context.getBean(DetectionEngine.class);
 		DetectionEngineConfiguration detectionEngineConfiguration = new DetectionEngineConfiguration();
 		detectionEngineConfiguration.setOutputDirectory(output.getAbsolutePath());
@@ -304,7 +311,7 @@ public class CLIApp {
 		detectionEngineConfiguration.setConfigurationPayload(configurationPayload);
 		detectionEngineConfiguration.addActiveProvider(AvailableDetectionEngines.DP_ID_MQE);
 
-		if(!deActivatePatientMatching && (configurationPayload.isActivatePatientMatching() || activePatientMatching)) {
+		if(configurationPayload.isActivatePatientMatching()) {
 			detectionEngineConfiguration.addActiveProvider(AvailableDetectionEngines.DP_ID_PM);
 		}
 		detectionEngineConfiguration.addActiveProvider(AvailableDetectionEngines.DP_ID_VD);
@@ -386,25 +393,13 @@ public class CLIApp {
 			String pFilePath,
 			String vFilePath,
 			String tmpDirLocation,
-			DqDateFormat dateFormat,
-			boolean activePatientMatching,
-			boolean deActivatePatientMatching,
-			boolean lonestarLegacyValidation
+			DqDateFormat dateFormat
 	) throws Exception {
 		String[] requestedDetections = cmd.getOptionValues(DETECTION_LONG_OPT);
 		if(requestedDetections == null || requestedDetections.length == 0) {
 			throw new DetectionTestException("At least one --detection value is required in test mode.");
 		}
 
-		if(activePatientMatching) {
-			configurationPayload.setActivatePatientMatching(true);
-		}
-		if(deActivatePatientMatching) {
-			configurationPayload.setActivatePatientMatching(false);
-		}
-		if (lonestarLegacyValidation) {
-			configurationPayload.setUseLonestarForecaster(true);
-		}
 
 		List<String> selectedDetections = Arrays.stream(requestedDetections)
 				.filter(value -> !Strings.isNullOrEmpty(value))
