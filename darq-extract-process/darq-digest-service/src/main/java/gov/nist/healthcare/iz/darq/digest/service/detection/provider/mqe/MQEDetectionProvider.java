@@ -65,9 +65,9 @@ public class MQEDetectionProvider implements DetectionProvider {
 		logger.info("MQE Validator Configured");
 		Set<ValidationRule> rules = RulePairBuilder.INSTANCE.getActiveValidationRules().getRules();
 		if (configuration.getConfigurationPayload().getUseLonestarForecaster()) {
-			rules.removeIf(validationRule -> validationRule instanceof VaccineEvaluation);
+			RulePairBuilder.INSTANCE.disableRule(VaccineEvaluation.class);
 		} else {
-			rules.removeIf(validationRule -> validationRule instanceof VaccineEvaluationLonestar);
+			RulePairBuilder.INSTANCE.disableRule(VaccineEvaluationLonestar.class);
 		}
 		logger.info("MQE Active Rules (" + rules.size() + ") :");
 		rules.forEach(
