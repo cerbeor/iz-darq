@@ -116,12 +116,13 @@ public class ConfigurationPayload {
 				Objects.equals(mismoPatientMatchingConfiguration, that.mismoPatientMatchingConfiguration) &&
 				Objects.equals(asOf, that.asOf) &&
 				Objects.equals(vaxCodeAbstraction, that.vaxCodeAbstraction) &&
+				Objects.equals(useLonestarForecaster, that.useLonestarForecaster) &&
 				Objects.equals(complexDetections, that.complexDetections);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(ageGroups, detections, asOf, activatePatientMatching, mismoPatientMatchingConfiguration, vaxCodeAbstraction, complexDetections);
+		return Objects.hash(ageGroups, detections, asOf, activatePatientMatching, mismoPatientMatchingConfiguration, vaxCodeAbstraction, complexDetections, useLonestarForecaster);
 	}
 
     public boolean getUseLonestarForecaster() {

@@ -259,6 +259,18 @@ export class ConfigurationEditorComponent extends DamAbstractEditorComponent imp
     this.emitChange();
   }
 
+  lonestarChange(value: boolean) {
+    this.value = {
+      ...this.value,
+      payload: {
+        ...this.value.payload,
+        useLonestarForecaster: value,
+      }
+    };
+
+    this.emitChange();
+  }
+
   asOfChange(value) {
     this.value = {
       ...this.value,

@@ -50,6 +50,15 @@
     <span *ngIf="(viewOnly$ | async)">{{ value.payload.asOf ? value.payload.asOf : 'Analyse as of day of analysis' }}</span>
   </div>
   <div class="form-group">
+    <label for="useLonestar"><strong>Use Lonestar</strong></label><br>
+    <p-checkbox
+      id="useLonestar"
+      name="useLonestar"
+      [disabled]="viewOnly$ | async" label="Use Lonestar Legacy validation"
+      [ngModel]="value.payload.useLonestarForecaster" (ngModelChange)="lonestarChange($event)" [binary]="true">
+    </p-checkbox>
+  </div>
+  <div class="form-group">
     <label for="patientMatching"><strong>Patient Matching</strong></label><br>
     <p-checkbox
       id="patientMatching"

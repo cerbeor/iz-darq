@@ -17,6 +17,7 @@ export interface IConfigurationPayload {
   detections: string[];
   asOf?: string;
   activatePatientMatching?: boolean;
+  useLonestarForecaster?: boolean;
   mismoPatientMatchingConfiguration?: string;
   complexDetections?: IComplexDetection[];
 }
