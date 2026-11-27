@@ -58,6 +58,7 @@ echo "Update the Compiled.xml file in qdar.war (overrides any Compiled.xml files
 jar -uvf "$QDAR"/darq-webapp/darq-app/target/qdar.war -C "$TMP_LOCATION"/resources WEB-INF/classes/Compiled.xml
 
 echo "Moving Built artifacts into output directory"
+mkdir -p "$OUTPUT"
 cp "$QDAR"/darq-extract-process/darq-cli-app/target/darq-cli-app-*-with-dependencies.jar "$OUTPUT"/qdar-cli-nokey.jar
 cp "$QDAR"/darq-webapp/darq-app/target/qdar.war "$OUTPUT"/qdar.war
 
