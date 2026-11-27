@@ -137,8 +137,6 @@ public class CLIApp {
 
 				boolean lonestarLegacyValidation = cmd.hasOption(LONESTAR_OPT);
 
-				System.out.println("Using lsvf " + cmd.hasOption(LONESTAR_OPT));
-
 
 				// --- Check Source files
 				File patients = new File(pFilePath);
