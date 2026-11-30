@@ -43,6 +43,12 @@
       "cmd": "mvn clean install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip"
     },
     {
+      "name": "FHIRLIB",
+      "repository": "https://github.com/usnistgov/fhirLib",
+      "sha1": "f619a839d46a8babdba5ccc0652cf6a1d35db209",
+      "cmd": "mvn clean install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip"
+    },
+    {
       "name": "MQE Codebase Client",
       "repository": "https://github.com/immregistries/codebase-client",
       "sha1": "1c015ce9362cee71b07e4c0e70b562e5d795a548",
