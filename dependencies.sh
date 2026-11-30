@@ -67,6 +67,27 @@ for ((i=0; i<$COUNT; i++)); do
 
     echo "Processing: $LABEL ($DIR_NAME)"
 
+    # --- LOCALLY PROVIDED ARTIFACTS ---
+    # When SKIP_LOCAL_DEPS=true, entries with "localM2" paths are not built if all
+    # of those paths already exist in the local Maven repository (e.g. artifacts
+    # compiled on the host with Java 17 and copied into the Docker image).
+    if [ "$SKIP_LOCAL_DEPS" = "true" ]; then
+        LOCAL_PATHS=$(jq -r ".dependencies[$i].localM2 // [] | .[]" "$ABS_JSON_PATH")
+        if [ -n "$LOCAL_PATHS" ]; then
+            M2_REPO="${M2_REPO:-$HOME/.m2/repository}"
+            ALL_PRESENT=true
+            for P in $LOCAL_PATHS; do
+                [ -d "$M2_REPO/$P" ] || ALL_PRESENT=false
+            done
+            if [ "$ALL_PRESENT" = true ]; then
+                echo "  ! Provided in local Maven repository ($LOCAL_PATHS). Skipping."
+                echo "-------------------------------------"
+                continue
+            fi
+            echo "  ! SKIP_LOCAL_DEPS is set but artifacts are missing from $M2_REPO, building instead."
+        fi
+    fi
+
     # --- EXISTENCE CHECK ---
     if [ -d "$DIR_NAME" ]; then
         if [ "$SKIP_EXISTING" = true ]; then

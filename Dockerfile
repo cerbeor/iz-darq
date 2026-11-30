@@ -27,7 +27,13 @@ ENV PATH $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
 # 4. Copy Source Code
 COPY . .
 
-# 5. Run the Build
+# 5. Import locally compiled Maven artifacts (staged by docker-build.sh into .local-m2)
+#    Dependencies listed with "localM2" in dependencies.json are then not rebuilt here.
+RUN mkdir -p /root/.m2/repository \
+    && if [ -d .local-m2 ]; then cp -R .local-m2/. /root/.m2/repository/ && rm -rf .local-m2; fi
+ENV SKIP_LOCAL_DEPS=true
+
+# 6. Run the Build
 RUN chmod +x ./load-codebase.sh
 RUN chmod +x ./qdar-build.sh
 RUN chmod +x ./dependencies.sh

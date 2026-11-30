@@ -16,7 +16,10 @@
       "name": "InteropHub Client",
       "repository": "https://github.com/immregistries/InteropHub-Client",
       "sha1": "4fe5ad8624e61b4ed2a818d06df7cb6494a0ab35",
-      "cmd": "mvn clean install -DskipTests"
+      "cmd": "mvn clean install -DskipTests",
+      "localM2": [
+        "org/immregistries/interophub-client"
+      ]
     },
     {
       "name": "Cds base",
@@ -28,7 +31,10 @@
       "name": "StepIntoCdsi",
       "repository": "https://github.com/cerbeor/StepIntoCDSI.git",
       "sha1": "b6cc2cd081c0d5a1710a5a07c8a964dabc331e65",
-      "cmd": "mvn install:install-file -Dfile=./repo/org/immregistries/interophub-client/1.0.0/interophub-client-1.0.0.jar -DgroupId=org.immregistries -DartifactId=interophub-client -Dversion=1.0.0 -Dpackaging=jar; mvn clean install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip"
+      "cmd": "mvn install:install-file -Dfile=./repo/org/immregistries/interophub-client/1.0.0/interophub-client-1.0.0.jar -DgroupId=org.immregistries -DartifactId=interophub-client -Dversion=1.0.0 -Dpackaging=jar; mvn clean install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip",
+      "localM2": [
+        "org/openimmunizationsoftware/cdsi"
+      ]
     },
     {
       "name": "MISMO",
@@ -50,7 +56,7 @@
     },
     {
       "name": "MQE Validator",
-      "repository":"https://github.com/cerbeor/mqe-validator",
+      "repository": "https://github.com/cerbeor/mqe-validator",
       "sha1": "b91790c99effb7efeea6baea638ab09a3b6fc89e",
       "cmd": "mvn jar:jar package install:install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip -Dexec.skip=true"
     }
