@@ -33,3 +33,4 @@ Compiled.xml
 darq-webapp/qdar-analysis-client/proxy.conf-dev.json
 
 .local-m2/
+docker-build.log
