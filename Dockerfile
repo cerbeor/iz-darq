@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM eclipse-temurin:8-jdk-focal AS qdar-builder
 
 # 1. Setup Environment
@@ -37,7 +38,10 @@ ENV SKIP_LOCAL_DEPS=true
 RUN chmod +x ./load-codebase.sh
 RUN chmod +x ./qdar-build.sh
 RUN chmod +x ./dependencies.sh
-RUN ./qdar-build.sh -q $(pwd) -o /output -d /dependencies
+# The npm auth token (GitHub Packages) is mounted as a build secret only for this step,
+# so it never ends up in an image layer. Provided by docker-build.sh (--secret id=npmrc).
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc \
+    ./qdar-build.sh -q $(pwd) -o /output -d /dependencies
 
 
 # Final: Isolate the single output folder
