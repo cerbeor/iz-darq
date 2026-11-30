@@ -26,8 +26,8 @@
     },
     {
       "name": "StepIntoCdsi",
-      "repository": "https://github.com/immregistries/StepIntoCDSI",
-      "sha1": "4423fa61497e92cd7638cc155ffd509b6514eeba",
+      "repository": "https://github.com/cerbeor/StepIntoCDSI.git",
+      "sha1": "b6cc2cd081c0d5a1710a5a07c8a964dabc331e65",
       "cmd": "mvn install:install-file -Dfile=./repo/org/immregistries/interophub-client/1.0.0/interophub-client-1.0.0.jar -DgroupId=org.immregistries -DartifactId=interophub-client -Dversion=1.0.0 -Dpackaging=jar; mvn clean install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip"
     },
     {
@@ -51,7 +51,7 @@
     {
       "name": "MQE Validator",
       "repository":"https://github.com/immregistries/mqe-validator",
-      "sha1": "d1e73fc0f8425a5138d1719d6c2a14f202e66d93",
+      "sha1": "b91790c99effb7efeea6baea638ab09a3b6fc89e",
       "cmd": "mvn jar:jar package install:install -DskipTests -Dmaven.javadoc.skip=true -Dgpg.skip -Dexec.skip=true"
     }
   ]
