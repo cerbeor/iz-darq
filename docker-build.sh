@@ -50,6 +50,7 @@ BUILD_LOG=${BUILD_LOG:-"./docker-build.log"}
 echo "Full build log: $BUILD_LOG"
 DOCKER_BUILDKIT=1 docker build --progress=plain \
     --secret id=npmrc,src="$NPMRC_FILE" \
+    --target qdar-builder \
     -t "$TEMP_TAG" . 2>&1 | tee "$BUILD_LOG"
 
 # 3. Create a temporary container to copy files out
