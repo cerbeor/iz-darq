@@ -64,6 +64,10 @@ public class CLITestRunnerUtils {
 	}
 
 	public void runCLI() throws Exception {
+		runCLI(new String[0]);
+	}
+
+	public void runCLI(String... extraArgs) throws Exception {
 		System.out.println();
 		cryptoKey = new JKSCryptoKey(CLITestRunnerUtils.class.getResourceAsStream(Constants.TEST_KEY), Constants.TEST_KEY_ALIAS, Constants.TEST_KEY_PASSWORD, Constants.TEST_KEY_PASSWORD);
 		InputStream PUBLIC_KEY = CLITestRunnerUtils.class.getResourceAsStream(Constants.TEST_KEY_PUBLIC);
@@ -78,8 +82,12 @@ public class CLITestRunnerUtils {
 		args[5] = "-s=test";
 		args[6] = "-pa";
 
+		String[] allArgs = new String[args.length + extraArgs.length];
+		System.arraycopy(args, 0, allArgs, 0, args.length);
+		System.arraycopy(extraArgs, 0, allArgs, args.length, extraArgs.length);
+
 		try {
-			CLIApp.run(args);
+			CLIApp.run(allArgs);
 		} finally {
 			CLIApp.cleanUp();
 		}

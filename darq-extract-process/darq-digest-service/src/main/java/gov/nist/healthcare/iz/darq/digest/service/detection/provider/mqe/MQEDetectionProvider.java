@@ -62,15 +62,18 @@ public class MQEDetectionProvider implements DetectionProvider {
 				configuredMqeCodes.add(mqeCode);
 			}
 		});
-		MessageValidator validator = MessageValidator.INSTANCE; // or however you get it                                                        │
+		MessageValidator validator = MessageValidator.INSTANCE; // or however you get it
 
 		validator.configure(configuredMqeCodes);
-		validator.useVaccineEvaluation(VaccineEvaluationLonestar.class);
-		logger.info("MQE Validator Configured");
-		Set<ValidationRule> rules = RulePairBuilder.INSTANCE.getActiveValidationRules().getRules();
 		if (configuration.getConfigurationPayload().getUseLonestarForecaster()) {
+			logger.info("Using Lonestar forecast validation");
 			validator.useVaccineEvaluation(VaccineEvaluationLonestar.class);
+		} else {
+			logger.info("Using Step Into CDSi forecast validation");
+			validator.useVaccineEvaluation(VaccineEvaluationStepIntoCDSi.class);
 		}
+		Set<ValidationRule> rules = RulePairBuilder.INSTANCE.getActiveValidationRules().getRules();
+		logger.info("MQE Validator Configured");
 
 		logger.info("MQE Active Rules (" + rules.size() + ") :");
 		rules.forEach(
