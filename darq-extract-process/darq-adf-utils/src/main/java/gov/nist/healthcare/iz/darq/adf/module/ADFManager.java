@@ -31,6 +31,9 @@ public class ADFManager {
 		put("COMPATIBILITY_5", new HashSet<>(Arrays.asList(
 				"3.1.0", "3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.4.1", "3.1.4.2", "3.1.4.3", "3.1.4.4", "3.1.4.5"
 		)));
+		put("COMPATIBILITY_6", new HashSet<>(Arrays.asList(
+				"3.1.5", "3.1.5.1"
+		)));
 	}};
 
 
